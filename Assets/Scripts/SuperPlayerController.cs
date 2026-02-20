@@ -31,7 +31,7 @@ public class SuperPlayerController : MonoBehaviour
         {
             rb.AddForce(Vector3.up * fuerzaSalto, ForceMode.Impulse);
             enSuelo = false;
-            tiempoIgnorarSuelo = 0.15f; // ignorar ground check 0.15s tras el salto
+            tiempoIgnorarSuelo = 0.15f;
             anim.SetTrigger("saltar");
             anim.SetBool("enSuelo", false);
         }
@@ -42,7 +42,6 @@ public class SuperPlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Ground check: solo activo cuando no estamos en el lapso post-salto
         if (tiempoIgnorarSuelo <= 0f)
         {
             float radio = col != null ? col.radius * 0.9f : 0.27f;
